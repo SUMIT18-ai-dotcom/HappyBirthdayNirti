@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Nirtiiiiii 🎂💙</title>
+
+<style>
+body{
+margin:0;
+font-family:'Segoe UI',sans-serif;
+background:linear-gradient(270deg,#071a3c,#0f2a5f,#ff9ad5,#071a3c);
+background-size:600% 600%;
+animation:bgMove 18s ease infinite;
+text-align:center;
+color:white;
+overflow-x:hidden;
+}
+@keyframes bgMove{
+0%{background-position:0% 50%}
+50%{background-position:100% 50%}
+100%{background-position:0% 50%}
+}
+
+section{padding:60px 20px;}
+
+#surpriseIntro{
+position:fixed;
+inset:0;
+background:rgba(7,26,60,.95);
+display:none;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+z-index:9;
+}
+
+#surpriseIntro h1{font-size:50px;color:#ff8ad8}
+
+.introPhotos img{
+width:140px;
+border-radius:16px;
+margin:8px;
+opacity:0;
+transform:scale(.5);
+animation:photoIn 1s ease forwards;
+box-shadow:0 0 20px pink;
+}
+
+@keyframes photoIn{to{opacity:1;transform:scale(1)}}
+
+#lockScreen{
+position:fixed;inset:0;
+background:#071a3c;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+z-index:10;
+}
+
+input,button{
+padding:12px;border-radius:12px;border:none;font-size:18px;
+}
+
+button{background:#ff4fa3;color:white;margin-top:10px;}
+
+#main{display:none;}
+
+h1{font-size:42px;color:#ff8ad8;}
+
+.gallery{
+display:flex;flex-wrap:wrap;justify-content:center;gap:15px;
+}
+
+.gallery img{
+width:150px;border-radius:18px;
+box-shadow:0 0 25px pink;
+animation:floatPic 4s ease-in-out infinite;
+}
+
+@keyframes floatPic{
+0%,100%{transform:translateY(0)}
+50%{transform:translateY(-18px)}
+}
+
+video{
+width:90%;max-width:500px;border-radius:20px;
+box-shadow:0 0 30px pink;margin-top:20px;
+}
+
+.musicBtn{
+position:fixed;top:15px;right:15px;
+background:#ff4fa3;border-radius:50%;
+padding:12px;font-size:20px;z-index:5;
+}
+
+.star,.sparkle,.heart{pointer-events:none}
+
+.star{position:fixed;width:2px;height:2px;background:white;border-radius:50%;
+animation:twinkle 3s infinite alternate;}
+
+@keyframes twinkle{from{opacity:.3}to{opacity:1}}
+
+.sparkle{position:fixed;width:6px;height:6px;background:#ff9ad5;border-radius:50%;
+filter:blur(2px);animation:floatSpark 7s linear infinite;}
+
+@keyframes floatSpark{to{transform:translateY(-120vh)}}
+
+.heart{position:fixed;bottom:-20px;font-size:28px;animation:float 6s linear infinite;}
+
+@keyframes float{to{transform:translateY(-120vh)}}
+
+#game{margin:30px}
+
+.card{
+width:70px;height:70px;display:inline-flex;
+justify-content:center;align-items:center;
+background:#071a3c;border-radius:12px;
+font-size:32px;margin:8px;cursor:pointer;
+}
+
+.hiddenPhotos{display:none}
+
+.messageBox{
+max-width:700px;margin:auto;
+background:rgba(255,255,255,.12);
+padding:25px;border-radius:20px;
+animation:softGlow 3s ease-in-out infinite alternate;
+}
+
+@keyframes softGlow{
+from{box-shadow:0 0 20px rgba(255,150,200,.5)}
+to{box-shadow:0 0 40px rgba(255,150,200,.9)}
+}
+
+.popImage,.popVideo{opacity:0;animation:pop .8s ease forwards;}
+
+.popImage{width:220px;border-radius:20px;box-shadow:0 0 35px pink;}
+
+.popVideo{
+width:90%;max-width:500px;border-radius:20px;
+box-shadow:0 0 40px #ff9ad5;
+}
+
+@keyframes pop{from{transform:scale(.3);opacity:0}to{transform:scale(1);opacity:1}}
+</style>
+</head>
+
+<body>
+
+<div id="surpriseIntro">
+<h1>🎉 Happy Birthday Nirtiiiiii 💖</h1>
+<div class="introPhotos" id="introPhotos"></div>
+</div>
+
+<div id="lockScreen">
+<h1>🎁 Birthday Surprise 🎁</h1>
+<p>Enter the secret password 💖</p>
+<input id="pass" type="password">
+<button onclick="unlock()">Unlock</button>
+</div>
+
+<div id="main">
+
+<button class="musicBtn" onclick="toggleMusic()">🎵</button>
+<audio id="music" src="music.mp3" loop></audio>
+
+<section>
+<h1>🎉 Happy Birthday Nirtiiiiii 🎂💙</h1>
+<h2>22nd February</h2>
+</section>
+
+<section>
+<h2>📸 Khoobsurat Lady 🫠</h2>
+<div class="gallery">
+<script>
+for(let i=1;i<=21;i++) document.write(`<img src="photo${i}.jpg">`);
+</script>
+</div>
+</section>
+
+
+<section>
+<h2>🎮 Unlock Secret Surprise</h2>
+<div id="game"></div>
+<div class="hiddenPhotos" id="secret">
+<video controls autoplay loop muted class="popVideo">
+<source src="video.mp4">
+</video>
+</div>
+</section>
+
+<section id="messageStream"></section>
+
+</div>
+
+<script>
+let music=document.getElementById("music");
+
+function unlock(){
+if(pass.value==="Huh"){
+lockScreen.style.display="none";
+music.play();
+showIntro();
+}else alert("Wrong password 😜");
+}
+
+/* Intro photos */
+for(let i=1;i<=8;i++){
+let img=document.createElement("img");
+img.src=`photo${i}.jpg`;
+img.style.animationDelay=i*.4+"s";
+introPhotos.appendChild(img);
+}
+
+function showIntro(){
+surpriseIntro.style.display="flex";
+setTimeout(()=>{
+surpriseIntro.style.display="none";
+main.style.display="block";
+hearts();
+},4500);
+}
+
+function toggleMusic(){music.paused?music.play():music.pause();}
+
+/* Hearts */
+function hearts(){
+setInterval(()=>{
+let h=document.createElement("div");
+h.className="heart";
+h.innerHTML="💖";
+h.style.left=Math.random()*100+"%";
+document.body.appendChild(h);
+setTimeout(()=>h.remove(),6000);
+},400);
+}
+
+/* Memory Game */
+let emojis=["🎂","🎂","💖","💖","🎁","🎁"].sort(()=>Math.random()-0.5);
+let first=null,lock=false;
+
+emojis.forEach(e=>{
+let c=document.createElement("div");
+c.className="card";
+c.textContent="❓";
+c.onclick=()=>{
+if(lock||c.textContent!=="❓")return;
+c.textContent=e;
+if(!first) first=c;
+else{
+lock=true;
+setTimeout(()=>{
+if(first.textContent===c.textContent){
+first.style.background="#00ff9c";
+c.style.background="#00ff9c";
+}else first.textContent=c.textContent="❓";
+first=null;lock=false;checkWin();
+},600);
+}
+};
+game.appendChild(c);
+});
+
+function checkWin(){
+if([...document.querySelectorAll(".card")].every(c=>c.textContent!=="❓")){
+secret.style.display="block";
+alert("🎉 Secret surprise unlocked!");
+}
+}
+
+/* Infinite scrolling surprises */
+
+const messages=[
+"🎂 Happy Birthday Nirtiiiiii!",
+"🌸 You are special!",
+"🎉 Endless happiness!",
+"✨ Dreams come true!",
+"💖 So much love!",
+"🌈 Keep shining!",
+"🎁 Best day ever!"
+];
+
+const photos=[];
+for(let i=1;i<=21;i++) photos.push(`photo${i}.jpg`);
+
+const surpriseVideos=["video2.mp4","video3.mp4","video4.mp4"];
+
+const stream=document.getElementById("messageStream");
+
+function addMessage(){
+let s=document.createElement("section");
+s.innerHTML=`<div class="messageBox">${messages[Math.floor(Math.random()*messages.length)]}</div>`;
+stream.appendChild(s);
+}
+
+function addSurpriseImage(){
+let s=document.createElement("section");
+let img=document.createElement("img");
+img.src=photos[Math.floor(Math.random()*photos.length)];
+img.className="popImage";
+s.appendChild(img);
+stream.appendChild(s);
+}
+
+function addSurpriseVideo(){
+let s=document.createElement("section");
+let v=document.createElement("video");
+v.src=surpriseVideos[Math.floor(Math.random()*surpriseVideos.length)];
+v.autoplay=true;
+v.loop=true;
+v.muted=true;
+v.playsInline=true;
+v.className="popVideo";
+s.appendChild(v);
+stream.appendChild(s);
+}
+
+for(let i=0;i<3;i++) addMessage();
+
+window.addEventListener("scroll",()=>{
+if(window.innerHeight+window.scrollY>=document.body.offsetHeight-300){
+let r=Math.random();
+if(r<0.4) addMessage();
+else if(r<0.75) addSurpriseImage();
+else addSurpriseVideo();
+}
+});
+</script>
+
+</body>
+</html>
